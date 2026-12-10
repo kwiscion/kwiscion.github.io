@@ -1,0 +1,183 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("fonts/InstrumentSerif-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #fcfbf7;
+  --ink: #1d211e;
+  --blue: #204f77;
+  --blue-hover: #13334e;
+  --blue-visited: #534467;
+  --line: #d7d6cc;
+  --selection: #dce7ed;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--ink);
+}
+
+.page {
+  max-inline-size: 57rem;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 8vw, 7rem) clamp(1.25rem, 5vw, 2.5rem) clamp(3rem, 9vw, 7rem);
+}
+
+.intro {
+  display: grid;
+  grid-template-areas: "name portrait" "intro portrait";
+  grid-template-columns: minmax(0, 1fr) clamp(8rem, 17vw, 11rem);
+  gap: 1.1rem clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding-block-end: clamp(2.75rem, 6vw, 4.75rem);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+h1 {
+  grid-area: name;
+  align-self: end;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  letter-spacing: -0.02em;
+}
+
+.intro p {
+  grid-area: intro;
+  align-self: start;
+  max-inline-size: 48ch;
+  font-size: clamp(1.05rem, 2.2vw, 1.27rem);
+  line-height: 1.55;
+}
+
+.portrait {
+  grid-area: portrait;
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: 0.45rem;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: baseline;
+  padding-block: clamp(1.8rem, 4vw, 2.8rem);
+  border-block-start: 1px solid var(--line);
+}
+
+.section-body {
+  max-inline-size: 65ch;
+}
+
+h2 {
+  font-size: clamp(1.65rem, 2.7vw, 2.25rem);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+p + p,
+p + dl {
+  margin-block-start: 0.9rem;
+}
+
+a {
+  color: var(--blue);
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.17em;
+}
+
+a:visited {
+  color: var(--blue-visited);
+}
+
+a:hover {
+  color: var(--blue-hover);
+  text-decoration-thickness: 0.12em;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 0.22em;
+}
+
+.projects {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.projects dt {
+  font-weight: 650;
+}
+
+.projects dd {
+  margin-block-start: 0.12rem;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.4rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 46rem) {
+  .section {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+}
+
+@media (max-width: 34rem) {
+  .intro {
+    grid-template-areas: "name portrait" "intro intro";
+    grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 22vw, 7rem);
+    column-gap: clamp(0.65rem, 4vw, 1.5rem);
+  }
+
+  h1 {
+    align-self: center;
+    font-size: clamp(2.25rem, 9vw, 3.4rem);
+  }
+}
